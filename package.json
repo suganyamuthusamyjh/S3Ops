@@ -1,0 +1,29 @@
+{
+  "name": "s3ops-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,rca,web -c cyan,yellow,magenta npm:dev:api npm:dev:rca npm:dev:web",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "dev:api": "node --watch server/index.js",
+    "dev:rca": "RCA\\backend\\.venv\\Scripts\\python.exe RCA\\backend\\run_server.py",
+    "dev:web": "vite --host 127.0.0.1",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "vite": "^7.2.2"
+  },
+  "engines": {
+    "node": ">=21.7"
+  }
+}
