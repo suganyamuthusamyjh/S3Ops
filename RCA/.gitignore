@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Runtime data
+data/embeddings/
+*.db
+
+# Env
+.env
+.env.*
+!.env.example
+# Frontend env files hold only public build config (VITE_* is embedded in the bundle anyway)
+!frontend/.env
+!frontend/.env.dev
+!frontend/.env.prod
+
+# Logs
+logs/
+*.log

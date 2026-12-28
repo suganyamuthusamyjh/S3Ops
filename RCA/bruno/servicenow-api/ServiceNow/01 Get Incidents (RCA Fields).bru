@@ -1,0 +1,27 @@
+meta {
+  name: 01 Get Incidents (RCA Fields)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/now/table/incident
+  body: none
+}
+
+auth:basic {
+  username: {{username}}
+  password: {{password}}
+}
+
+params:query {
+  sysparm_query: incident_state=7^ORDERBYDESCsys_updated_on
+  sysparm_fields: number,sys_id,short_description,description,close_notes,category,subcategory,priority,severity,opened_at,resolved_at,closed_at,cmdb_ci,u_root_cause,u_cause_what_caused_the_symptoms,u_itil_root_cause_category,u_number_customer_impacted,assignment_group
+  sysparm_display_value: true
+  sysparm_exclude_reference_link: true
+  sysparm_limit: {{limit}}
+}
+
+headers {
+  Accept: application/json
+}

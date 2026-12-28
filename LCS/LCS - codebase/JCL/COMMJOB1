@@ -1,0 +1,11 @@
+//COMMJOB1 JOB                                                                  
+//******************************************************************            
+//* CATALOG THE INBOUND FTP FILE                                   *            
+//******************************************************************            
+//FTPINBND1  EXEC FTPINBND,                                                     
+//          FTPFILEI=P12.COMMXXXX.MFC.PROTLCS(+1),                              
+//          APP=COMM,                                                           
+//          FTPFILEO=P12.COMMXXXX.MFC.PROTLCS(+1),                              
+//          RECFM=FB,                                                           
+//          LRECL=120                                                           
+//*                                                                             
