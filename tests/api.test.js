@@ -31,6 +31,42 @@ test('ServiceNow status endpoint supports a forced dashboard refresh', async () 
   });
 });
 
+test('Jira status and live-mode endpoints control board count retrieval', async () => {
+  const calls = [];
+  let liveEnabled = false;
+  const jira = {
+    isConfigured: () => true,
+    setLiveEnabled: enabled => { liveEnabled = enabled; return { liveEnabled }; },
+    checkConnection: async options => {
+      calls.push(options);
+      return { configured: true, connected: liveEnabled, liveEnabled, storyCount: liveEnabled ? 12 : null };
+    },
+  };
+  await withServer({}, async base => {
+    const initial = await fetch(`${base}/api/jira/status`);
+    assert.equal(initial.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await initial.json(), { configured: true, connected: false, liveEnabled: false, storyCount: null });
+    assert.deepEqual(calls, [{ force: false }]);
+
+    const enabled = await fetch(`${base}/api/jira/live-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ liveEnabled: true }),
+    });
+    assert.equal((await enabled.json()).state, 'checking');
+    const refreshed = await fetch(`${base}/api/jira/status?refresh=true`);
+    assert.equal((await refreshed.json()).storyCount, 12);
+    assert.deepEqual(calls[1], { force: true });
+
+    const invalid = await fetch(`${base}/api/jira/live-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ liveEnabled: 'yes' }),
+    });
+    assert.equal(invalid.status, 400);
+  }, { jira });
+});
+
 test('Incident Response status never starts retrieval; POST starts once and exposes failure details', async () => {
   let release;
   let calls = 0;

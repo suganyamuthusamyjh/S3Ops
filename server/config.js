@@ -34,5 +34,10 @@ export function readConfig(env = process.env) {
       pageSize: positiveInteger(env.SERVICENOW_PAGE_SIZE, 500),
       timeoutMs: positiveInteger(env.SERVICENOW_TIMEOUT_MS, 60000),
     },
+    jira: {
+      backendUrl: (env.JIRA_BACKEND_URL || 'http://127.0.0.1:8002').replace(/\/+$/, ''),
+      configured: Boolean(env.JIRA_BASE_URL?.trim() && env.JIRA_EMAIL?.trim() && env.JIRA_API_TOKEN && env.JIRA_BOARD_ID?.trim()),
+      timeoutMs: positiveInteger(env.JIRA_TIMEOUT_MS, 15000),
+    },
   };
 }

@@ -5,10 +5,12 @@ import { createServiceNowClient } from './services/servicenow.js';
 import { createRetrievalWorkflow } from './services/retrievalWorkflow.js';
 import { createIncidentResponseWorkflow } from './services/incidentResponseWorkflow.js';
 import { createIncidentResolutionWorkflow } from './services/incidentResolutionWorkflow.js';
+import { createJiraClient } from './services/jira.js';
 
 loadEnvironment();
 const config = readConfig();
 const serviceNow = createServiceNowClient(config.servicenow);
+const jira = createJiraClient(config.jira);
 const incidentResponseWorkflow = createIncidentResponseWorkflow({ serviceNow });
 const incidentResolutionWorkflow = createIncidentResolutionWorkflow({ serviceNow });
 const retrievalWorkflow = await createRetrievalWorkflow({
@@ -20,9 +22,13 @@ const retrievalWorkflow = await createRetrievalWorkflow({
 if (!serviceNow.isConfigured()) {
   console.warn('ServiceNow is not configured. Set SERVICENOW_BASE_URL, SERVICENOW_USERNAME and SERVICENOW_PASSWORD in .env.');
 }
+if (!jira.isConfigured()) {
+  console.warn('Jira is not configured. Set JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_BOARD_ID in .env.');
+}
 
 const server = createApp({
   serviceNow,
+  jira,
   retrievalWorkflow,
   incidentResponseWorkflow,
   incidentResolutionWorkflow,

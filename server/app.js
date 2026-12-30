@@ -5,12 +5,12 @@ import { createApiRouter } from './routes/api.js';
 import { createDatasetStore } from './services/datasetStore.js';
 import { createRcaProxy } from './services/rcaProxy.js';
 
-export function createApp({ serviceNow, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, distDir, baseUrl = '', rcaBackendUrl = '', store = createDatasetStore(), logger = console }) {
+export function createApp({ serviceNow, jira, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, distDir, baseUrl = '', rcaBackendUrl = '', store = createDatasetStore(), logger = console }) {
   const app = express();
   app.disable('x-powered-by');
 
   app.use('/api/incident-rca', createRcaProxy({ backendUrl: rcaBackendUrl, logger }));
-  app.use('/api', createApiRouter({ serviceNow, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, store, baseUrl }));
+  app.use('/api', createApiRouter({ serviceNow, jira, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, store, baseUrl }));
 
   if (distDir && existsSync(path.join(distDir, 'index.html'))) {
     app.use(express.static(distDir));

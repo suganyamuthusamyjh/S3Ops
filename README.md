@@ -1,9 +1,12 @@
 # S3OPS Workbench
 
-A React (Vite) S3OPS command center with a 29-workbench catalog and an Express backend. **Ticket Intelligence Hub**, **Self-Service Hub**, **Incident Response**, **Incident Resolution**, and **Incident RCA** are enabled. The other 24 workbenches are shown as "Work in progress". Dashboard metrics show **N/A** because no data source is connected to them yet.
+A React (Vite) S3OPS command center with a 29-workbench catalog and an Express backend. **Ticket Intelligence Hub**, **Self-Service Hub**, **Incident Response**, **Incident Resolution**, and **Incident RCA** are enabled. The other 24 workbenches are shown as "Work in progress". Dashboard metrics show **N/A** until a data source is connected; the Jira Stories tile displays a board count when Jira is configured and enabled.
+
+## test
 
 ## Setup
-Requires Node.js 21.7 or newer.
+Requires Node.js 21.7 or newer and Python 3.9 or newer. The Jira backend uses
+Python's standard library and does not need additional packages.
 
 ```shell
 npm install
@@ -57,6 +60,19 @@ The RCA Python environment belongs at `RCA/backend/.venv`, matching the
 | `AWS_REGION` | Region value sent to that proxy |
 | `PORT` | API port on `127.0.0.1` (default 3001) |
 | `RCA_BACKEND_URL` | Local RCA FastAPI sidecar URL (default `http://127.0.0.1:8001`) |
+| `JIRA_BASE_URL` | Jira Cloud site URL, such as `https://your-domain.atlassian.net` |
+| `JIRA_EMAIL` | Email for the Jira account that owns the API token |
+| `JIRA_API_TOKEN` | Jira API token; read only by the Python backend and never sent to the browser |
+| `JIRA_BOARD_ID` | Numeric Jira board ID whose Story issues are counted |
+| `JIRA_TIMEOUT_MS` | Jira request timeout in milliseconds (default 15000) |
+| `JIRA_BACKEND_URL` | Local Jira Python API URL (default `http://127.0.0.1:8002`) |
+| `JIRA_BACKEND_PORT` | Local Jira Python API port (default `8002`) |
+
+The Jira toggle in the header is off by default. Configure the Jira values in
+`.env`, start the services, then turn the toggle on to fetch and display the
+count of `Story` issues on the configured board. Dashboard refresh updates that
+count while Jira is enabled. `npm run dev` and `npm start` launch the Jira
+Python backend alongside the Express API.
 
 The default incident and task API endpoints point to
 `https://manulifetest.service-now.com`. Set `SERVICENOW_BASE_URL` or

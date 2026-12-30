@@ -8,7 +8,7 @@ function formatNow() {
   return `${new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(now)}, ${new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(now)}`;
 }
 
-export default function Dashboard({ onOpen, onRefresh }) {
+export default function Dashboard({ onOpen, onRefresh, jira }) {
   const [updatedAt, setUpdatedAt] = useState(formatNow);
   const [refreshing, setRefreshing] = useState(false);
   const [refreshMessage, setRefreshMessage] = useState('');
@@ -29,7 +29,7 @@ export default function Dashboard({ onOpen, onRefresh }) {
   }
   return <>
     <section className="welcome-banner"><div><span className="welcome-icon"><Icon name="sun" size={21} /></span><div><h1>Welcome, <span>select a workbench to begin</span></h1><p>Your operations, connected. Your next move, intelligent.</p></div></div><div className="welcome-right"><time aria-live="polite">{updatedAt}</time><button className="outline-button" onClick={refreshDashboard} disabled={refreshing}><Icon name="refresh" size={13} />{refreshing ? 'Refreshing…' : 'Refresh'}</button>{refreshMessage && <span role={refreshMessage.startsWith('Refresh failed:') ? 'alert' : 'status'}>{refreshMessage}</span>}</div></section>
-    <StatsRow />
+    <StatsRow jira={jira} />
     <Metrics />
     <WorkbenchCatalog onOpen={onOpen} />
   </>;

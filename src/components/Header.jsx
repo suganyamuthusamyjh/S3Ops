@@ -6,6 +6,11 @@ const SERVICE_STATUS = {
   connected: ['On', 'connected'],
   offline: ['Off', 'offline'],
 };
+const JIRA_STATUS = {
+  checking: ['Checking…', 'checking'],
+  connected: ['On', 'connected'],
+  offline: ['Unavailable', 'offline'],
+};
 
 const BUDDY_OPTIONS = [
   { view: 'hub', title: 'Find and analyze incidents', description: 'Search ServiceNow incidents or upload a file.', label: 'Ticket Intelligence' },
@@ -14,11 +19,12 @@ const BUDDY_OPTIONS = [
   { view: 'self-service', title: 'Review access requests', description: 'Retrieve and review task access proposals.', label: 'Self-Service Hub' },
 ];
 
-export default function Header({ crumb, onHome, onOpen, dark, onTheme, serviceNow, onToggleServiceNow }) {
+export default function Header({ crumb, onHome, onOpen, dark, onTheme, serviceNow, onToggleServiceNow, jira, onToggleJira }) {
   const [panel, setPanel] = useState(null);
   const [role, setRole] = useState('All Roles');
   const togglePanel = name => setPanel(current => current === name ? null : name);
   const [serviceLabel, serviceClass] = SERVICE_STATUS[serviceNow.state];
+  const [jiraLabel, jiraClass] = JIRA_STATUS[jira.state];
 
   return <>
     <header className="app-header">
@@ -43,6 +49,15 @@ export default function Header({ crumb, onHome, onOpen, dark, onTheme, serviceNo
           title={serviceNow.message || 'Toggle live ServiceNow mode'}
           onClick={onToggleServiceNow}
         ><span className="status-dot" />ServiceNow: {serviceNow.liveEnabled === false ? 'Off' : serviceLabel}</button>
+        <button
+          className={`service-pill ${jiraClass}`}
+          type="button"
+          role="switch"
+          aria-checked={jira.liveEnabled === true}
+          aria-label="Toggle live Jira mode"
+          title={jira.message || 'Toggle live Jira mode'}
+          onClick={onToggleJira}
+        ><span className="status-dot" />Jira: {jira.liveEnabled === false ? 'Off' : jiraLabel}</button>
         <button className="buddy-button" onClick={() => togglePanel('buddy')} aria-expanded={panel === 'buddy'}><Icon name="sparkles" size={16} />OPS Buddy</button>
         <span className="avatar" aria-label="Operations user">OP</span>
       </div>

@@ -2,11 +2,6 @@ import Icon from '../../components/Icon.jsx';
 import { workbenches } from '../../data/workbenches.js';
 
 const NA = 'N/A';
-const stats = [
-  [NA, 'Total tickets', null, 'ticket'], [NA, 'P1 Critical', '#ef4444'], [NA, 'P2 High', '#f97316'],
-  [NA, 'P3 Medium', '#eab308'], [NA, 'P4 Low', '#3b82f6'], [NA, 'Systems online', '#22c55e'],
-  [NA, 'Pending approvals', '#22c55e'], [NA, 'Critical alerts', '#ef4444'], [String(workbenches.length), 'Workbenches', null, 'grid'],
-];
 const responses = [
   ['MTTR Overall', 'clock', 'neutral'],
   ['P1 MTTR', 'clock', 'blue'],
@@ -16,7 +11,13 @@ const responses = [
   ['SLA Compliance', 'shield', 'green'],
 ];
 
-export function StatsRow() {
+export function StatsRow({ jira }) {
+  const stats = [
+    ['N/A', 'P1 Critical', '#ef4444'], ['N/A', 'P2 High', '#f97316'],
+    ['N/A', 'P3 Medium', '#eab308'], ['N/A', 'P4 Low', '#3b82f6'], ['N/A', 'Systems online', '#22c55e'],
+    ['N/A', 'Pending approvals', '#22c55e'], ['N/A', 'Critical alerts', '#ef4444'],
+    [jira?.storyCount ?? NA, 'JIRA stories', null, 'ticket'], [String(workbenches.length), 'Workbenches', null, 'grid'],
+  ];
   return <section className="stats-grid" aria-label="Operations summary">{stats.map(([value, label, color, icon]) =>
     <article key={label} className="stat-card">
       <div className="stat-top"><span className={`stat-value ${value === NA ? 'na-value' : ''}`}>{value}</span>{icon && <Icon name={icon} size={17} />}</div>

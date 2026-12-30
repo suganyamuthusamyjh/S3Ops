@@ -18,7 +18,7 @@ function datasetResponse(id, dataset) {
   };
 }
 
-export function createApiRouter({ serviceNow, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, store, baseUrl = '' }) {
+export function createApiRouter({ serviceNow, jira, retrievalWorkflow, incidentResponseWorkflow, incidentResolutionWorkflow, store, baseUrl = '' }) {
   const router = Router();
 
   router.get('/incident-resolution/options', (req, res) => {
@@ -300,6 +300,32 @@ export function createApiRouter({ serviceNow, retrievalWorkflow, incidentRespons
     }
     const mode = serviceNow.setLiveEnabled(req.body.liveEnabled);
     res.json({ ...mode, configured: serviceNow.isConfigured(), state: mode.liveEnabled ? 'checking' : 'offline' });
+  });
+
+  router.get('/jira/status', async (req, res, next) => {
+    if (!jira) return res.status(503).json({ error: 'Jira integration is not configured on the server.' });
+    try {
+      res.set('Cache-Control', 'no-store');
+      res.json(await jira.checkConnection({ force: req.query.refresh === 'true' }));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.post('/jira/live-mode', express.json({ limit: '1kb' }), (req, res) => {
+    if (typeof req.body?.liveEnabled !== 'boolean') {
+      return res.status(400).json({ error: 'liveEnabled must be true or false.' });
+    }
+    if (!jira?.setLiveEnabled) {
+      return res.status(503).json({ error: 'Jira live mode is not configurable.' });
+    }
+    const mode = jira.setLiveEnabled(req.body.liveEnabled);
+    res.json({
+      ...mode,
+      configured: jira.isConfigured(),
+      state: mode.liveEnabled ? 'checking' : 'offline',
+      storyCount: null,
+    });
   });
 
   router.get('/assignment-groups', (req, res) => {

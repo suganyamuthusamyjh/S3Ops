@@ -4,14 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n api,rca,web -c cyan,yellow,magenta npm:dev:api npm:dev:rca npm:dev:web",
+    "dev": "concurrently -k -n api,jira,rca,web -c cyan,yellow,blue,magenta npm:dev:api npm:dev:jira npm:dev:rca npm:dev:web",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test",
     "dev:api": "node --watch server/index.js",
     "dev:rca": "RCA\\backend\\.venv\\Scripts\\python.exe RCA\\backend\\run_server.py",
     "dev:web": "vite --host 127.0.0.1",
-    "start": "node server/index.js"
+    "start": "concurrently -k -n api,jira -c cyan,yellow npm:start:api npm:start:jira",
+    "start:api": "node server/index.js",
+    "start:jira": "python server/jira_backend.py",
+    "dev:jira": "python server/jira_backend.py"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
